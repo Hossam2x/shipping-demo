@@ -59,17 +59,34 @@
   }
 
   /* ---------- الأرقام ---------- */
+  function money(n) {
+    return Number(n || 0).toLocaleString('ar-EG-u-nu-latn') + ' ج.م';
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
   function renderKpis(all) {
-    var cod = 0, transit = 0, delivered = 0;
+    var transit = 0, out = 0, delivered = 0;
     all.forEach(function (s) {
-      if (s.status === 'transit' || s.status === 'out') transit++;
+      if (s.status === 'transit') transit++;
+      if (s.status === 'out') out++;
       if (s.status === 'delivered') delivered++;
-      if (s.status !== 'delivered' && s.status !== 'returned') cod += Number(s.cod || 0);
     });
-    document.getElementById('kpiTotal').textContent = all.length;
-    document.getElementById('kpiTransit').textContent = transit;
-    document.getElementById('kpiDelivered').textContent = delivered;
-    document.getElementById('kpiCod').textContent = cod.toLocaleString('ar-EG-u-nu-latn') + ' ج.م';
+
+    setText('kpiTotal', all.length);
+    setText('kpiTransit', transit);
+    setText('kpiOut', out);
+    setText('kpiDelivered', delivered);
+
+    // الإيراد: سعر الشحن للشحنات المتسلمة بس. التحصيل (COD) مش إيراد.
+    var r = Ship.revenue();
+    setText('kpiRevToday', money(r.today));
+    setText('kpiRevMonth', money(r.month));
+    setText('kpiFee', money(r.fee));
+    setText('kpiCod', money(r.cod));
   }
 
   /* ---------- القايمة ---------- */

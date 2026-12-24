@@ -53,7 +53,7 @@
       from: 'الجيزة · فيصل', to: 'الجيزة · ٦ أكتوبر',
       price: 65, cod: 0,
       courier: { name: 'محمود سيد', phone: '0100 000 0001' },
-      createdAt: iso(3, 11, 20), updatedAt: iso(2, 17, 5)
+      createdAt: iso(3, 11, 20), updatedAt: iso(2, 17, 5), deliveredAt: iso(2, 17, 5)
     },
     {
       code: 'SH-10245', status: 'returned',
@@ -63,6 +63,24 @@
       price: 95, cod: 2100,
       courier: { name: 'كريم عبده', phone: '0100 000 0004' },
       createdAt: iso(4, 13, 0), updatedAt: iso(3, 19, 30)
+    },
+    {
+      code: 'SH-10240', status: 'delivered',
+      sender: { name: 'أميرة شعبان', phone: '0100 000 0018' },
+      recipient: { name: 'خالد منير', phone: '0100 000 0028' },
+      from: 'الجيزة · الشيخ زايد', to: 'القاهرة · الزمالك',
+      price: 95, cod: 890,
+      courier: { name: 'مصطفى كامل', phone: '0100 000 0003' },
+      createdAt: iso(1, 10, 0), updatedAt: iso(0, 10, 30), deliveredAt: iso(0, 10, 30)
+    },
+    {
+      code: 'SH-10239', status: 'delivered',
+      sender: { name: 'معرض الدلتا للأجهزة', phone: '0100 000 0019' },
+      recipient: { name: 'ريم أشرف', phone: '0100 000 0029' },
+      from: 'طنطا · البحر', to: 'القاهرة · شبرا',
+      price: 130, cod: 0,
+      courier: { name: 'كريم عبده', phone: '0100 000 0004' },
+      createdAt: iso(29, 9, 0), updatedAt: iso(28, 12, 0), deliveredAt: iso(28, 12, 0)
     },
     {
       code: 'SH-10246', status: 'transit',
@@ -75,12 +93,29 @@
     }
   ];
 
+  function migrate(list) {
+    var changed = false;
+    list.forEach(function (s) {
+      if (s.status === 'delivered' && !s.deliveredAt) {
+        s.deliveredAt = s.updatedAt || new Date().toISOString();
+        changed = true;
+      }
+    });
+    // الديمو: ضمان وجود الشحنات التجريبية الأساسية (وإلا الأرقام هتفضل صفر)
+    SEED.forEach(function (seed) {
+      var has = list.some(function (s) { return norm(s.code) === norm(seed.code); });
+      if (!has) { list.push(JSON.parse(JSON.stringify(seed))); changed = true; }
+    });
+    if (changed) write(list);
+    return list;
+  }
+
   function read() {
     try {
       var raw = localStorage.getItem(KEY);
       if (!raw) { write(SEED); return SEED.slice(); }
       var data = JSON.parse(raw);
-      return Array.isArray(data) ? data : SEED.slice();
+      return migrate(Array.isArray(data) ? data : SEED.slice());
     } catch (e) { return SEED.slice(); }
   }
 
@@ -108,6 +143,7 @@
     ship.code = norm(ship.code);
     ship.updatedAt = new Date().toISOString();
     ship.createdAt = ship.createdAt || ship.updatedAt;
+    if (ship.status === 'delivered' && !ship.deliveredAt) ship.deliveredAt = ship.updatedAt;
     all.push(ship);
     write(all);
     return ship;
@@ -117,7 +153,9 @@
     var all = read(), c = norm(code), found = null;
     all = all.map(function (s) {
       if (norm(s.code) !== c) return s;
-      found = Object.assign({}, s, patch, { updatedAt: new Date().toISOString() });
+      var nowIso = new Date().toISOString();
+      found = Object.assign({}, s, patch, { updatedAt: nowIso });
+      if (patch.status === 'delivered' && !found.deliveredAt) found.deliveredAt = nowIso;
       return found;
     });
     if (found) write(all);
@@ -138,6 +176,22 @@
       if (!isNaN(n) && n > max) max = n;
     });
     return 'SH-' + (max + 1);
+  }
+
+  function revenue() {
+    var now = new Date();
+    var d = read().filter(function (s) { return s.status === 'delivered'; });
+    var out = { today: 0, month: 0, fee: 0, cod: 0, count: d.length };
+    d.forEach(function (s) {
+      var fee = Number(s.price || 0);
+      out.fee += fee;
+      out.cod += Number(s.cod || 0);
+      var t = new Date(s.deliveredAt || s.updatedAt);
+      if (isNaN(t)) return;
+      if (t.toDateString() === now.toDateString()) out.today += fee;
+      if (t.getFullYear() === now.getFullYear() && t.getMonth() === now.getMonth()) out.month += fee;
+    });
+    return out;
   }
 
   function reset() {
@@ -186,7 +240,7 @@
 
   window.Ship = {
     STATUSES: STATUSES, list: list, find: find, add: add, update: update, remove: remove,
-    nextCode: nextCode, reset: reset, statusMeta: statusMeta, norm: norm,
+    nextCode: nextCode, reset: reset, revenue: revenue, statusMeta: statusMeta, norm: norm,
     money: money, when: when, esc: esc, toast: toast
   };
 })();

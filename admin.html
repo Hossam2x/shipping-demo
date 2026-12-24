@@ -57,9 +57,23 @@
     <div class="kpis">
       <div class="kpi"><small>إجمالي الشحنات</small><b id="kpiTotal">0</b></div>
       <div class="kpi"><small>في الطريق</small><b id="kpiTransit">0</b></div>
+      <div class="kpi"><small>خرجت للتسليم</small><b id="kpiOut">0</b></div>
       <div class="kpi"><small>اتسلمت</small><b id="kpiDelivered">0</b></div>
-      <div class="kpi acc"><small>تحصيل عند الاستلام</small><b id="kpiCod">0</b></div>
     </div>
+
+    <section class="rev">
+      <div class="rev-head">
+        <h2>الإيراد</h2>
+        <span class="dim">بيتحسب من الشحنات اللي حالتها «اتسلمت» بس، وبحسب تاريخ التسليم.</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi acc"><small>إيراد اليوم</small><b id="kpiRevToday">0</b></div>
+        <div class="kpi acc"><small>إيراد الشهر</small><b id="kpiRevMonth">0</b></div>
+        <div class="kpi"><small>إجمالي سعر الشحن</small><b id="kpiFee">0</b></div>
+        <div class="kpi gold"><small>إجمالي التحصيل عند الاستلام</small><b id="kpiCod">0</b></div>
+      </div>
+      <p class="rev-note"><b>التحصيل مش إيراد.</b> مبلغ الدفع عند الاستلام بيتحصّل لصالح التاجر، وإيراد الشركة هو سعر الشحن بس، عشان كده الرقمين منفصلين.</p>
+    </section>
 
     <div class="toolbar">
       <input type="text" id="search" placeholder="ابحث بالكود أو اسم المستلم أو رقمه" autocomplete="off">
