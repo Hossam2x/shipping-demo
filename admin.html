@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة صاحب الشركة · تراك شيب</title>
+<meta name="description" content="لوحة صاحب شركة الشحن: إضافة الشحنات بأكوادها، تعديل حالة أي شحنة، ومتابعة كل الأوردرات.">
+<meta name="theme-color" content="#06080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2319e0c8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27sans-serif%27 font-size=%2729%27 font-weight=%27bold%27 fill=%27%2304121a%27 text-anchor=%27middle%27%3E%3D%3E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body data-page="admin" data-title="لوحة صاحب الشركة · {brand}">
+
+<div class="demo-bar" role="note"><b>نسخة تجريبية</b> · بيانات وهمية للتجربة بس · مش شركة حقيقية</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#04121a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5h10.5v9H2.5z"/><path d="M13 10.5h3.6l3.4 3.2v2.8h-7z"/><circle cx="6.6" cy="18.4" r="1.7"/><circle cx="16.6" cy="18.4" r="1.7"/></svg></span>
+      <span><b data-brand>تراك شيب</b><small data-tagline>شحن وتوصيل داخل مصر</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">تتبع شحنة</a>
+      <a href="admin.html" class="active">لوحة الشركة</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ دخول صاحب الشركة ============ -->
+<section id="loginView" class="wrap-sm login-wrap">
+  <div class="login-card">
+    <h1>لوحة صاحب الشركة</h1>
+    <p class="muted" style="font-size:13.5px;margin-bottom:18px">اكتب كلمة السر عشان تدخل على الشحنات.</p>
+    <form id="loginForm" class="stack" autocomplete="off">
+      <div class="field">
+        <label for="pw">كلمة السر</label>
+        <input type="password" id="pw" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">دخول</button>
+      <div class="err" id="loginErr" hidden>كلمة السر غلط. جرب تاني.</div>
+    </form>
+    <div class="demo-hint">كلمة السر للتجربة: <b>demo1234</b></div>
+  </div>
+</section>
+
+<!-- ============ اللوحة ============ -->
+<main class="wrap" id="panelView" hidden>
+  <section class="admin-head">
+    <div class="row-between">
+      <div>
+        <h1 style="font-size:24px">كل الشحنات</h1>
+        <p class="dim">أضف شحنة جديدة، غيّر حالة أي شحنة، وابحث في كل الأوردرات.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">خروج</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>إجمالي الشحنات</small><b id="kpiTotal">0</b></div>
+      <div class="kpi"><small>في الطريق</small><b id="kpiTransit">0</b></div>
+      <div class="kpi"><small>اتسلمت</small><b id="kpiDelivered">0</b></div>
+      <div class="kpi acc"><small>تحصيل عند الاستلام</small><b id="kpiCod">0</b></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="ابحث بالكود أو اسم المستلم أو رقمه" autocomplete="off">
+      <button class="btn btn-primary" id="addBtn" type="button">+ شحنة جديدة</button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="ship-list" id="shipList"></div>
+  </section>
+</main>
+
+<!-- ============ شيت إضافة شحنة ============ -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2>شحنة جديدة</h2>
+      <button class="x" id="sheetClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <form id="addForm" class="form-grid" autocomplete="off">
+      <div class="field">
+        <label for="f-code">كود الشحنة</label>
+        <input type="text" id="f-code" dir="ltr" required>
+        <span class="hint">بيتولد تلقائي، وتقدر تغيّره.</span>
+      </div>
+
+      <div class="form-grid two">
+        <div class="field"><label for="f-sname">اسم المرسل</label><input type="text" id="f-sname" required></div>
+        <div class="field"><label for="f-sphone">رقم المرسل</label><input type="tel" id="f-sphone" dir="ltr" placeholder="0100 000 0000" required></div>
+      </div>
+
+      <div class="form-grid two">
+        <div class="field"><label for="f-rname">اسم المستلم</label><input type="text" id="f-rname" required></div>
+        <div class="field"><label for="f-rphone">رقم المستلم</label><input type="tel" id="f-rphone" dir="ltr" placeholder="0100 000 0000" required></div>
+      </div>
+
+      <div class="form-grid two">
+        <div class="field"><label for="f-from">من (محافظة · منطقة)</label><input type="text" id="f-from" placeholder="الجيزة · الهرم" required></div>
+        <div class="field"><label for="f-to">إلى (محافظة · منطقة)</label><input type="text" id="f-to" placeholder="القاهرة · مدينة نصر" required></div>
+      </div>
+
+      <div class="form-grid two">
+        <div class="field"><label for="f-price">سعر الشحن (ج.م)</label><input type="number" id="f-price" min="0" step="5" placeholder="85" required></div>
+        <div class="field"><label for="f-cod">الدفع عند الاستلام (ج.م)</label><input type="number" id="f-cod" min="0" step="10" placeholder="0"></div>
+      </div>
+      <span class="hint" style="margin-top:-6px">سيبه فاضي أو صفر لو الشحنة مدفوعة.</span>
+
+      <div class="form-grid two">
+        <div class="field"><label for="f-cname">اسم المندوب</label><input type="text" id="f-cname" placeholder="محمود سيد" required></div>
+        <div class="field"><label for="f-cphone">رقم المندوب</label><input type="tel" id="f-cphone" dir="ltr" placeholder="0100 000 0000" required></div>
+      </div>
+
+      <div class="field">
+        <label for="f-status">الحالة</label>
+        <select id="f-status"></select>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" type="button" id="sheetCancel">إلغاء</button>
+        <button class="btn btn-primary" type="submit">حفظ الشحنة</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

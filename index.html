@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تراك شيب · تتبع شحنتك</title>
+<meta name="description" content="تتبع شحنتك بكود الشحنة: الحالة الحالية، اسم المندوب ورقمه، ومن فين لفين.">
+<meta name="theme-color" content="#06080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2319e0c8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27sans-serif%27 font-size=%2729%27 font-weight=%27bold%27 fill=%27%2304121a%27 text-anchor=%27middle%27%3E%3D%3E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body data-page="track" data-title="تتبع شحنتك · {brand}">
+
+<div class="demo-bar" role="note"><b>نسخة تجريبية</b> · بيانات وهمية للتجربة بس · مش شركة حقيقية</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#04121a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5h10.5v9H2.5z"/><path d="M13 10.5h3.6l3.4 3.2v2.8h-7z"/><circle cx="6.6" cy="18.4" r="1.7"/><circle cx="16.6" cy="18.4" r="1.7"/></svg></span>
+      <span><b data-brand>تراك شيب</b><small data-tagline>شحن وتوصيل داخل مصر</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html" class="active">تتبع شحنة</a>
+      <a href="admin.html">لوحة الشركة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">تتبع لحظي · من غير تسجيل</span>
+        <h1>شحنتك فين دلوقتي؟<br><span>اكتب الكود واعرف في ثانية</span></h1>
+        <p class="lead">الكود بيوصلك في رسالة من الشركة وقت استلام الشحنة. اكتبه، وهتشوف الحالة الحالية واسم المندوب ورقمه.</p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="track-card">
+          <form class="track-form" id="trackForm" autocomplete="off">
+            <div class="field">
+              <label for="code">كود الشحنة</label>
+              <input type="text" id="code" name="code" placeholder="SH-10241" inputmode="text"
+                     spellcheck="false" autocapitalize="characters" dir="ltr" required>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">تتبع الشحنة</button>
+          </form>
+
+          <div class="dim center" style="margin-top:12px">
+            أكواد للتجربة:
+            <a href="#" class="demo-code" data-code="SH-10241" style="color:var(--brand)">SH-10241</a> ·
+            <a href="#" class="demo-code" data-code="SH-10243" style="color:var(--brand)">SH-10243</a> ·
+            <a href="#" class="demo-code" data-code="SH-10244" style="color:var(--brand)">SH-10244</a>
+          </div>
+
+          <div class="err" id="err" hidden></div>
+        </div>
+
+        <div id="result" hidden></div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <div><b>اكتب كود الشحنة</b><span>الكود اللي وصلك وقت الاستلام، من غير مسافات زيادة.</span></div>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <div><b>شوف الحالة</b><span>استلمناها · في الطريق · خرجت للتسليم · اتسلمت · مرتجعة.</span></div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div><b>كلّم المندوب</b><span>اسم المندوب ورقمه ظاهرين، وتقدر تكلمه بضغطة.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="row-between">
+      <div><b data-brand>تراك شيب</b> · <span data-tagline></span> · للاستفسار <span data-support dir="ltr"></span></div>
+      <a href="admin.html" style="color:var(--brand)">لوحة صاحب الشركة ←</a>
+    </div>
+  </footer>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/track.js"></script>
+</body>
+</html>
