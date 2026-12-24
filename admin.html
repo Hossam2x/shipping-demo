@@ -7,7 +7,7 @@
 <meta name="description" content="لوحة صاحب شركة الشحن: إضافة الشحنات بأكوادها، تعديل حالة أي شحنة، ومتابعة كل الأوردرات.">
 <meta name="theme-color" content="#06080f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2319e0c8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27sans-serif%27 font-size=%2729%27 font-weight=%27bold%27 fill=%27%2304121a%27 text-anchor=%27middle%27%3E%3D%3E%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
 </head>
 <body data-page="admin" data-title="لوحة صاحب الشركة · {brand}">
 
@@ -57,23 +57,9 @@
     <div class="kpis">
       <div class="kpi"><small>إجمالي الشحنات</small><b id="kpiTotal">0</b></div>
       <div class="kpi"><small>في الطريق</small><b id="kpiTransit">0</b></div>
-      <div class="kpi"><small>خرجت للتسليم</small><b id="kpiOut">0</b></div>
       <div class="kpi"><small>اتسلمت</small><b id="kpiDelivered">0</b></div>
+      <div class="kpi acc"><small>تحصيل عند الاستلام</small><b id="kpiCod">0</b></div>
     </div>
-
-    <section class="rev">
-      <div class="rev-head">
-        <h2>الإيراد</h2>
-        <span class="dim">بيتحسب من الشحنات اللي حالتها «اتسلمت» بس، وبحسب تاريخ التسليم.</span>
-      </div>
-      <div class="kpis">
-        <div class="kpi acc"><small>إيراد اليوم</small><b id="kpiRevToday">0</b></div>
-        <div class="kpi acc"><small>إيراد الشهر</small><b id="kpiRevMonth">0</b></div>
-        <div class="kpi"><small>إجمالي سعر الشحن</small><b id="kpiFee">0</b></div>
-        <div class="kpi gold"><small>إجمالي التحصيل عند الاستلام</small><b id="kpiCod">0</b></div>
-      </div>
-      <p class="rev-note"><b>التحصيل مش إيراد.</b> مبلغ الدفع عند الاستلام بيتحصّل لصالح التاجر، وإيراد الشركة هو سعر الشحن بس، عشان كده الرقمين منفصلين.</p>
-    </section>
 
     <div class="toolbar">
       <input type="text" id="search" placeholder="ابحث بالكود أو اسم المستلم أو رقمه" autocomplete="off">
@@ -138,8 +124,8 @@
   </div>
 </div>
 
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/store.js?v=2"></script>
-<script src="assets/js/admin.js?v=2"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/admin.js"></script>
 </body>
 </html>
