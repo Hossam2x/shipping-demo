@@ -8,25 +8,28 @@
 <meta name="theme-color" content="#06080f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2319e0c8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27sans-serif%27 font-size=%2729%27 font-weight=%27bold%27 fill=%27%2304121a%27 text-anchor=%27middle%27%3E%3D%3E%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/track-v2.css?v=1">
 </head>
 <body data-page="track" data-title="تتبع شحنتك · {brand}">
+
+<a class="skip" href="#main">تخطي للمحتوى</a>
 
 <div class="demo-bar" role="note"><b>نسخة تجريبية</b> · بيانات وهمية للتجربة بس · مش شركة حقيقية</div>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html">
-      <span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#04121a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5h10.5v9H2.5z"/><path d="M13 10.5h3.6l3.4 3.2v2.8h-7z"/><circle cx="6.6" cy="18.4" r="1.7"/><circle cx="16.6" cy="18.4" r="1.7"/></svg></span>
+    <a class="brand" href="index.html" aria-label="تراك شيب — الصفحة الرئيسية">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#04121a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5h10.5v9H2.5z"/><path d="M13 10.5h3.6l3.4 3.2v2.8h-7z"/><circle cx="6.6" cy="18.4" r="1.7"/><circle cx="16.6" cy="18.4" r="1.7"/></svg></span>
       <span><b data-brand>تراك شيب</b><small data-tagline>شحن وتوصيل داخل مصر</small></span>
     </a>
-    <nav class="topnav">
-      <a href="index.html" class="active">تتبع شحنة</a>
+    <nav class="topnav" aria-label="التنقل الرئيسي">
+      <a href="index.html" class="active" aria-current="page">تتبع شحنة</a>
       <a href="admin.html">لوحة الشركة</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -41,22 +44,28 @@
             <div class="field">
               <label for="code">كود الشحنة</label>
               <input type="text" id="code" name="code" placeholder="SH-10241" inputmode="text"
-                     spellcheck="false" autocapitalize="characters" dir="ltr" required>
+                     spellcheck="false" autocapitalize="characters" dir="ltr" required
+                     aria-describedby="code-hint">
+              <span class="hint" id="code-hint">الكود بيبدأ بـ SH- ومكوّن من ٨ خانات.</span>
+              <div class="err" id="code-err" role="alert" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+                <span id="code-err-text"></span>
+              </div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">تتبع الشحنة</button>
           </form>
 
-          <div class="dim center" style="margin-top:12px">
-            أكواد للتجربة:
-            <a href="#" class="demo-code" data-code="SH-10241" style="color:var(--brand)">SH-10241</a> ·
-            <a href="#" class="demo-code" data-code="SH-10243" style="color:var(--brand)">SH-10243</a> ·
-            <a href="#" class="demo-code" data-code="SH-10244" style="color:var(--brand)">SH-10244</a>
+          <div class="demo-codes">
+            <span class="lbl">أكواد للتجربة:</span>
+            <span class="row">
+              <a href="#" class="demo-code" data-code="SH-10241">SH-10241</a>
+              <a href="#" class="demo-code" data-code="SH-10243">SH-10243</a>
+              <a href="#" class="demo-code" data-code="SH-10244">SH-10244</a>
+            </span>
           </div>
-
-          <div class="err" id="err" hidden></div>
         </div>
 
-        <div id="result" hidden></div>
+        <div id="result" aria-live="polite" hidden></div>
       </div>
     </div>
 
@@ -78,7 +87,7 @@
 
   <footer class="foot">
     <div class="row-between">
-      <div><b data-brand>تراك شيب</b> · <span data-tagline></span> · للاستفسار <span data-support dir="ltr"></span></div>
+      <div><b data-brand>تراك شيب</b> · <span data-tagline></span> · للاستفسار <span class="tel" data-support dir="ltr"></span></div>
       <a href="admin.html" style="color:var(--brand)">لوحة صاحب الشركة ←</a>
     </div>
   </footer>

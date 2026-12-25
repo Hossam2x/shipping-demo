@@ -1,0 +1,114 @@
+/* ==========================================================
+   ui-ux-pro-max pass on the dark customer page
+   Keeps the approved dark look; carries over only what helps:
+   contrast, 44px targets, inline errors, status timeline,
+   focus rings, footer phone, scroll fix, reduced motion.
+   Loaded after style.css (index.html only).
+   ========================================================== */
+
+/* --- contrast: --dim was 4.03:1 on cards, now 6.1:1 --- */
+:root{
+  --dim:#8f99b5;
+  --err-line:rgba(251,113,133,.45);
+}
+html{scroll-padding-top:104px}
+
+/* --- drop the purple/blue AI gradient + heavy glow; one accent --- */
+.logo{background:var(--brand);box-shadow:0 6px 16px -12px rgba(25,224,200,.55)}
+.hero h1 span{
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.btn-primary{
+  background:var(--brand);color:#04121a;border:none;
+  box-shadow:0 8px 18px -14px rgba(25,224,200,.6);
+}
+.btn-primary:hover{background:#3ee8d3;filter:none}
+.track-card,.result{box-shadow:0 10px 24px -20px rgba(0,0,0,.9)}
+input::placeholder{color:#8b95b5}
+
+/* --- keyboard focus --- */
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.skip{
+  position:absolute;inset-inline-start:12px;top:-60px;z-index:200;
+  background:var(--card);border:1px solid var(--brand);color:var(--brand);
+  padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;
+  transition:top .15s;
+}
+.skip:focus{top:8px}
+
+/* --- 44px touch targets --- */
+.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+.demo-codes{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+}
+.demo-codes .lbl{font-size:12px;color:var(--dim)}
+.demo-codes .row{display:flex;gap:8px;flex-wrap:wrap}
+.demo-code{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;
+  border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.03);
+  color:var(--brand);font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;
+  letter-spacing:.5px;direction:ltr;transition:background .18s,border-color .18s;
+}
+.demo-code:hover{background:rgba(25,224,200,.1);border-color:rgba(25,224,200,.4)}
+.call-btn{min-height:44px;padding:0 16px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot .tel{white-space:nowrap;direction:ltr;display:inline-block}
+
+/* --- result: scrolls clear of the sticky header --- */
+#result{scroll-margin-top:104px}
+
+/* --- inline error, next to the field --- */
+.err{display:flex;align-items:flex-start;gap:8px;margin-top:10px;line-height:1.6}
+.err svg{flex:none;margin-top:3px}
+input[aria-invalid=true]{border-color:var(--err-line);background:rgba(251,113,133,.06)}
+input[aria-invalid=true]:focus{box-shadow:0 0 0 3px rgba(251,113,133,.14)}
+.field .hint{display:block}
+
+/* --- result head: status first, then code + update time --- */
+.status-badge svg{flex:none}
+.result-head{flex-direction:column;align-items:flex-start;gap:8px}
+
+/* --- status timeline --- */
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.tl li{
+  display:grid;grid-template-columns:26px 1fr;align-items:start;gap:10px;
+  min-height:44px;position:relative;
+}
+.tl li:not(:last-child)::after{
+  content:'';position:absolute;inset-inline-start:12px;top:32px;bottom:-2px;
+  width:2px;background:rgba(255,255,255,.12);
+}
+.tl li.done:not(:last-child)::after{background:rgba(52,211,153,.45)}
+.tl .dot{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
+  border:1.5px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);
+  margin-top:2px;
+}
+.tl .lbl{font-size:13px;color:var(--dim);line-height:1.6;padding:4px 0}
+.tl li.done .dot{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+.tl li.current .dot{
+  background:var(--brand);border-color:var(--brand);color:#04121a;
+  box-shadow:0 0 0 4px rgba(25,224,200,.16);
+}
+.tl li.current .lbl{color:var(--text);font-weight:700}
+.tl li.current.ret .dot{background:var(--bad);border-color:var(--bad);color:#1b0a0f;box-shadow:0 0 0 4px rgba(251,113,133,.16)}
+
+@media(min-width:760px){
+  .tl{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tl li{grid-template-columns:1fr;gap:8px;min-height:0}
+  .tl li:not(:last-child)::after{display:none}
+  .tl li::before{
+    content:'';position:absolute;top:13px;inset-inline-start:30px;
+    height:2px;background:rgba(255,255,255,.12);width:calc(100% - 28px);
+  }
+  .tl li.done::before{background:rgba(52,211,153,.45)}
+  .tl li:last-child::before{display:none}
+  .tl .dot{margin:0}
+  .tl .lbl{font-size:12.5px;padding:2px 0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
