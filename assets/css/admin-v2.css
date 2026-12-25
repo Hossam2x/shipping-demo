@@ -72,3 +72,14 @@ input[aria-invalid=true]:focus-visible{outline-color:var(--bad)}
 @media(prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
+
+/* --- sheet: keep the title + close reachable while the form scrolls --- */
+.sheet-panel{overscroll-behavior:contain}
+.sheet-head{
+  position:sticky;top:0;z-index:3;background:var(--bg2);
+  margin:-20px -18px 14px;padding:20px 18px 12px;
+  border-bottom:1px solid var(--line);
+}
+.sheet-head::before{
+  content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:var(--bg2);
+}
