@@ -176,6 +176,8 @@
       el = document.createElement('div');
       el.id = 'toast';
       el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
       document.body.appendChild(el);
     }
     el.textContent = msg;

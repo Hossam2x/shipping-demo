@@ -12,8 +12,10 @@
   var listBox = document.getElementById('shipList');
   var sheet = document.getElementById('sheet');
   var addForm = document.getElementById('addForm');
+  var addBtn = document.getElementById('addBtn');
 
   var filter = 'all';
+  var lastFocus = null;
 
   /* ---------- الدخول ---------- */
   function enter() {
@@ -29,24 +31,32 @@
     if (pw.value === window.SITE.ownerPassword) {
       sessionStorage.setItem(SES, '1');
       loginErr.hidden = true;
+      pw.removeAttribute('aria-invalid');
       pw.value = '';
       enter();
     } else {
       loginErr.hidden = false;
+      pw.setAttribute('aria-invalid', 'true');
+      pw.focus();
     }
+  });
+
+  pw.addEventListener('input', function () {
+    if (!loginErr.hidden) { loginErr.hidden = true; pw.removeAttribute('aria-invalid'); }
   });
 
   document.getElementById('logoutBtn').addEventListener('click', function () {
     sessionStorage.removeItem(SES);
     panelView.hidden = true;
     loginView.hidden = false;
+    pw.focus();
   });
 
   /* ---------- فلتر الحالات ---------- */
   function renderChips() {
-    var html = '<button class="chip' + (filter === 'all' ? ' active' : '') + '" data-f="all">الكل</button>';
+    var html = '<button class="chip' + (filter === 'all' ? ' active' : '') + '" data-f="all" type="button">الكل</button>';
     Ship.STATUSES.forEach(function (s) {
-      html += '<button class="chip' + (filter === s.id ? ' active' : '') + '" data-f="' + s.id + '">' + s.label + '</button>';
+      html += '<button class="chip' + (filter === s.id ? ' active' : '') + '" data-f="' + s.id + '" type="button">' + s.label + '</button>';
     });
     chipsBox.innerHTML = html;
     chipsBox.querySelectorAll('.chip').forEach(function (b) {
@@ -96,16 +106,19 @@
       var opts = Ship.STATUSES.map(function (x) {
         return '<option value="' + x.id + '"' + (x.id === s.status ? ' selected' : '') + '>' + x.label + '</option>';
       }).join('');
+      var phone = Ship.esc(s.recipient && s.recipient.phone);
       return '' +
         '<article class="ship">' +
           '<div class="ship-top">' +
             '<span class="status-badge ' + st.cls + '" style="font-size:12px;padding:5px 10px"><i></i>' + st.label + '</span>' +
             '<div class="code-pill">' + Ship.esc(s.code) + '</div>' +
           '</div>' +
-          '<div class="who">' + Ship.esc(s.recipient && s.recipient.name) + ' <span class="dim" style="font-weight:400">· ' + Ship.esc(s.recipient && s.recipient.phone) + '</span></div>' +
+          '<div class="who">' + Ship.esc(s.recipient && s.recipient.name) +
+            (phone ? ' <span class="dim" style="font-weight:400">· <bdi dir="ltr">' + phone + '</bdi></span>' : '') +
+          '</div>' +
           '<div class="meta">' + Ship.esc(s.from) + ' ← ' + Ship.esc(s.to) + '</div>' +
           '<div class="line2">' +
-            '<select data-code="' + Ship.esc(s.code) + '" aria-label="تغيير الحالة">' + opts + '</select>' +
+            '<select data-code="' + Ship.esc(s.code) + '" aria-label="تغيير حالة الشحنة ' + Ship.esc(s.code) + '">' + opts + '</select>' +
             '<span class="money">شحن <b>' + Ship.money(s.price) + '</b></span>' +
             '<span class="money">تحصيل <b>' + (Number(s.cod || 0) ? Ship.money(s.cod) : 'مدفوع') + '</b></span>' +
             '<span class="money">المندوب <b>' + Ship.esc(s.courier && s.courier.name) + '</b></span>' +
@@ -134,30 +147,112 @@
     return '<option value="' + s.id + '">' + s.label + '</option>';
   }).join('');
 
+  /* --- تحقق الحقول: رسالة جنب كل حقل --- */
+  var RULES = {
+    'f-code':   { err: 'e-code',   msg: 'اكتب كود الشحنة.' },
+    'f-sname':  { err: 'e-sname',  msg: 'اكتب اسم المرسل.' },
+    'f-sphone': { err: 'e-sphone', msg: 'اكتب رقم المرسل.', phone: true },
+    'f-rname':  { err: 'e-rname',  msg: 'اكتب اسم المستلم.' },
+    'f-rphone': { err: 'e-rphone', msg: 'اكتب رقم المستلم.', phone: true },
+    'f-from':   { err: 'e-from',   msg: 'اكتب مكان الإرسال.' },
+    'f-to':     { err: 'e-to',     msg: 'اكتب مكان التسليم.' },
+    'f-price':  { err: 'e-price',  msg: 'اكتب سعر الشحن.', number: true },
+    'f-cname':  { err: 'e-cname',  msg: 'اكتب اسم المندوب.' },
+    'f-cphone': { err: 'e-cphone', msg: 'اكتب رقم المندوب.', phone: true }
+  };
+
+  var ERRMAP = { 'f-code':'e-code', 'f-sname':'e-sname', 'f-sphone':'e-sphone', 'f-rname':'e-rname',
+                 'f-rphone':'e-rphone', 'f-from':'e-from', 'f-to':'e-to', 'f-price':'e-price',
+                 'f-cod':'e-cod', 'f-cname':'e-cname', 'f-cphone':'e-cphone' };
+
+  function setErr(id, msg) {
+    var input = document.getElementById(id), box = document.getElementById(ERRMAP[id]);
+    box.textContent = msg;
+    box.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearErr(id) {
+    var input = document.getElementById(id), box = document.getElementById(ERRMAP[id]);
+    if (!input || !box) return;
+    box.hidden = true;
+    box.textContent = '';
+    input.removeAttribute('aria-invalid');
+  }
+
+  function clearAllErrs() {
+    Object.keys(ERRMAP).forEach(clearErr);
+  }
+
+  function digits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+
+  function validate() {
+    var firstBad = null;
+
+    Object.keys(RULES).forEach(function (id) {
+      var rule = RULES[id], el = document.getElementById(id), v = el.value.trim();
+      var bad = null;
+      if (!v) bad = rule.msg;
+      else if (rule.phone && digits(v).length < 8) bad = 'الرقم لازم يكون ٨ أرقام على الأقل.';
+      else if (rule.number && !(Number(v) >= 0)) bad = 'اكتب رقم أكبر من أو يساوي صفر.';
+      if (bad) { setErr(id, bad); if (!firstBad) firstBad = el; }
+      else clearErr(id);
+    });
+
+    var code = Ship.norm(document.getElementById('f-code').value);
+    if (code && Ship.find(code)) {
+      setErr('f-code', 'الكود ده مستخدم بالفعل — اختار كود تاني.');
+      if (!firstBad) firstBad = document.getElementById('f-code');
+    }
+
+    var codEl = document.getElementById('f-cod');
+    if (codEl.value.trim() && !(Number(codEl.value) >= 0)) {
+      setErr('f-cod', 'الدفع عند الاستلام لازم يكون رقم أكبر من أو يساوي صفر.');
+      if (!firstBad) firstBad = codEl;
+    } else {
+      clearErr('f-cod');
+    }
+
+    return firstBad;
+  }
+
+  Object.keys(ERRMAP).forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function () { clearErr(id); });
+  });
+
   function openSheet() {
+    lastFocus = document.activeElement;
     addForm.reset();
+    clearAllErrs();
     document.getElementById('f-code').value = Ship.nextCode();
     statusSelect.value = 'received';
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
+    document.getElementById('f-code').focus();
   }
 
   function closeSheet() {
     sheet.hidden = true;
     document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  document.getElementById('addBtn').addEventListener('click', openSheet);
+  addBtn.addEventListener('click', openSheet);
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   document.getElementById('sheetCancel').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+  });
+
   addForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    var code = Ship.norm(document.getElementById('f-code').value);
-    if (!code) { Ship.toast('اكتب كود الشحنة'); return; }
-    if (Ship.find(code)) { Ship.toast('الكود ده مستخدم بالفعل — اختار كود تاني'); return; }
+    var bad = validate();
+    if (bad) { bad.focus(); return; }
 
+    var code = Ship.norm(document.getElementById('f-code').value);
     Ship.add({
       code: code,
       status: statusSelect.value,
